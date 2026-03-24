@@ -45,7 +45,7 @@ class TokenProcessor:
             pdf.cell(70, 12, f"SUB TOKEN: {data['sub_token']}", border=1, align='C')
             pdf.ln(18)
             
-            # 3. Triage Color Bar (Summary se pehle visual indicator)
+            # 3. Triage Color Bar 
             pdf.set_fill_color(*triage_color)
             pdf.set_text_color(255)
             pdf.set_font("Arial", 'B', 12)
@@ -62,16 +62,16 @@ class TokenProcessor:
             pdf.line(10, pdf.get_y(), 150, pdf.get_y()) 
             pdf.ln(5)
 
-            # 5. CLINICAL SUMMARY (Ye wo part hai jo missing tha)
+            # 5. CLINICAL SUMMARY 
             pdf.set_font("Arial", 'B', 11)
             pdf.cell(0, 10, "CLINICAL SUMMARY & FINDINGS:")
             pdf.ln(8)
             
             pdf.set_font("Arial", '', 10)
-            # Report ko saaf karke points mein likhna
+
             points = str(report).split('\n')
             for point in points:
-                # Cleaning symbols like * or # aur non-ascii characters
+            
                 clean_text = "".join(i for i in point if ord(i) < 128).replace('*', '').replace('#', '').strip()
                 if len(clean_text) > 3:
                     pdf.set_x(15) 
