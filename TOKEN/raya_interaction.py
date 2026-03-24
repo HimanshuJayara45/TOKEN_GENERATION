@@ -27,10 +27,9 @@ def open_file(path):
 
 def speak(text, lang_code='hi'):
     """RAYA ki voice generator (voice.mp3)"""
-    # 1. <think> tags ko hatana
+
     clean_text = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL)
     
-    # 2. AI self-talk patterns ko hatana
     patterns_to_remove = [
         r"First, I need to.*?\.", r"Okay, let's.*?[\.!]", 
         r"The user wants.*?[\.!]", r"I should start by.*?[\.!]",
@@ -39,10 +38,7 @@ def speak(text, lang_code='hi'):
     for pattern in patterns_to_remove:
         clean_text = re.sub(pattern, '', clean_text, flags=re.IGNORECASE | re.DOTALL)
     
-    # --- NAYA BADLAV: Yaha hum stars (*) ko hata rahe hain ---
-    # Yeh line sabhi '*' ko khali jagah se badal degi
     clean_text = clean_text.replace("*", "") 
-    # -------------------------------------------------------
 
     clean_text = clean_text.strip()
     if not clean_text or len(clean_text) < 2: return
@@ -160,8 +156,7 @@ def main():
     final_report = re.sub(r'<think>.*?</think>', '', final_res["choices"][0]["message"]["content"], flags=re.DOTALL).strip()
 
     token_details, pdf_path = processor.process_user_dynamic(patient_info, final_report, problem)
-    
-    # PDF Automatically open karne ke liye
+
     if pdf_path: open_file(pdf_path)
     
     speak(f"टोकन नंबर {token_details['sub_token']}।" if is_hindi else f"Token {token_details['sub_token']}.", l_code)
